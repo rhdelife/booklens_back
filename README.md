@@ -1,7 +1,25 @@
-# BookLens TypeScript Backend
+# BookLens API
 
-Node.js + TypeScript + Express + Prisma 기반 BookLens 백엔드입니다.  
-프론트엔드(`booklens-aa`)에서 사용하는 API 스펙에 맞춰 구현되었습니다.
+독서 관리 서비스 [BookLens](https://booklens-front.vercel.app)의 백엔드예요. 책과 독서 기록, 커뮤니티 글, AI 도서 추천을 맡아요.
+
+[서비스 열기](https://booklens-front.vercel.app) · [프론트엔드 저장소](https://github.com/rhdelife/booklens_front)
+
+## 살펴볼 부분
+
+- **독서 기록**: 세션마다 읽은 시간과 페이지를 저장하고, 월별 달력과 날짜별 기록으로 돌려줘요.
+- **AI 추천**: OpenAI 응답을 그대로 쓰지 않고 Zod 스키마로 확인한 뒤 내보내요. 형식이 어긋나면 빈 목록을 돌려줘요.
+- **로그인**: 이메일 로그인과 Google OAuth를 지원하고, JWT로 인증해요.
+
+```mermaid
+erDiagram
+  User ||--o{ Book : has
+  User ||--o{ ReadingSession : records
+  Book ||--o{ ReadingSession : has
+  User ||--o{ Posting : writes
+  Book |o--o{ Posting : about
+  Posting ||--o{ Comment : has
+  Posting ||--o{ Like : has
+```
 
 ## 1. 기술 스택
 
@@ -15,7 +33,7 @@ Node.js + TypeScript + Express + Prisma 기반 BookLens 백엔드입니다.
 ## 2. 프로젝트 구조
 
 ```text
-ts-backend/
+booklens_back/
   prisma/
     schema.prisma
   src/
@@ -44,7 +62,7 @@ ts-backend/
 
 ## 3. 환경 변수 설정
 
-프로젝트 루트(`ts-backend`)에 `.env` 파일을 생성하세요:
+프로젝트 루트에 `.env` 파일을 생성하세요:
 
 ```env
 DATABASE_URL=postgresql://username:password@localhost:5432/booklens
@@ -63,8 +81,6 @@ GOOGLE_REDIRECT_URI=http://localhost:3000/api/auth/google/callback
 ## 4. 설치 및 실행
 
 ```bash
-cd ts-backend
-
 # 패키지 설치
 npm install
 
@@ -342,5 +358,3 @@ curl -X POST http://localhost:3000/api/ai/recommendations \
     }
   }'
 ```
-
-
